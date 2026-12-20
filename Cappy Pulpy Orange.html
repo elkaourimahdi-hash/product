@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cappy Pulpy Orange</title>
+<meta name="claude:search" content="Arabic right-to-left cinematic landing page for Cappy Pulpy Orange juice. Scrolling unscrews the bottle cap in 3D, bursts an orange juice splash, then orbits the bottle. Sections for the product story, three benefit cards and WhatsApp order buttons. Like a luxury beverage ad campaign site.">
+<meta name="description" content="اطلب Cappy Pulpy Orange عبر واتساب. تجربة سينمائية تبدأ بفتح الزجاجة وانفجار عصير البرتقال.">
+<meta property="og:title" content="Cappy Pulpy Orange | انتعاش البرتقال الحقيقي">
+<meta property="og:description" content="عش تجربة الانتعاش مع Cappy Pulpy Orange واطلب الآن عبر واتساب.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_MA">
+<meta name="theme-color" content="#FF8A00">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Cappy Pulpy Orange","description":"عصير Cappy Pulpy Orange بنكهة البرتقال المنعش.","brand":{"@type":"Brand","name":"Cappy Pulpy"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a fixed WebGL stage behind scrolling Arabic copy. The bottle stays on stage through hero and story, then solid sections cover it. */
+:root{
+  --orange:#FF8A00; --sun:#FFC629; --ink:#17120D; --green:#218B38; --cream:#FFF4DC; --juice:#E94D12;
+  --display:'Lalezar','Cairo',system-ui,sans-serif; --body:'Cairo',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:auto}
+body{background:var(--orange);color:var(--ink);font-family:var(--body);font-size:1.05rem;line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.15;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;top:-60px;inset-inline-start:12px;z-index:100;background:var(--ink);color:var(--cream);padding:8px 14px;border-radius:8px}
+.skip:focus{top:12px}
+.bg{position:fixed;inset:0;z-index:0;background:
+  radial-gradient(60% 50% at 50% 42%,rgba(255,198,41,.95) 0%,rgba(255,170,20,.55) 45%,rgba(255,138,0,0) 75%),
+  linear-gradient(180deg,#FF9A1A 0%,#FF8A00 55%,#E94D12 120%)}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#story">تخطَّ إلى المحتوى</a>
+
+<!-- shared SVG art: orange fruit, half orange with pulp grain -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="gRind" cx="38%" cy="32%" r="80%"><stop offset="0" stop-color="#FFB63A"/><stop offset=".55" stop-color="#FF8A00"/><stop offset="1" stop-color="#E94D12"/></radialGradient>
+    <radialGradient id="gPulp" cx="50%" cy="50%" r="65%"><stop offset="0" stop-color="#FFD25A"/><stop offset=".7" stop-color="#FFA21A"/><stop offset="1" stop-color="#FF8A00"/></radialGradient>
+    <filter id="fGrain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="7" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 .8  0 0 0 0 .3  0 0 0 1.7 -.6" result="s"/>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s2"/></feMerge>
+    </filter>
+    <filter id="fPeel" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="3" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .6  0 0 0 0 .15  0 0 0 0 0  0 0 0 .9 -.3" result="s"/>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s2"/></feMerge>
+    </filter>
+    <symbol id="orangeHalf" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="97" fill="url(#gRind)" filter="url(#fPeel)"/>
+      <circle cx="100" cy="100" r="87" fill="#FFF4DC"/>
+      <g class="segs" filter="url(#fGrain)"></g>
+      <circle cx="100" cy="100" r="6" fill="#FFF4DC"/>
+    </symbol>
+    <symbol id="orangeWhole" viewBox="0 0 200 200">
+      <circle cx="100" cy="106" r="90" fill="url(#gRind)" filter="url(#fPeel)"/>
+      <ellipse cx="70" cy="68" rx="30" ry="16" fill="#fff" opacity=".28" transform="rotate(-32 70 68)"/>
+      <circle cx="100" cy="22" r="6" fill="#B8420C"/>
+      <path d="M104 20c18-18 46-16 58-6-16 14-40 18-58 6z" fill="#218B38"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="bg" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<style>
+#fb{position:fixed;inset:0;z-index:1;width:100%;height:100%;display:none;pointer-events:none}
+.nogl #fb{display:block}.nogl #gl{display:none}
+#fbWrap{transform-origin:50% 22%}
+.mark{position:fixed;top:0;inset-inline:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(16px,4vw,48px);pointer-events:none}
+.mark b{font-family:var(--display);font-weight:400;font-size:1.5rem;letter-spacing:.01em;pointer-events:auto}
+.mark a{pointer-events:auto;text-decoration:none;font-weight:700;font-size:.95rem;background:var(--ink);color:var(--cream);padding:8px 16px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;gap:8px}
+.mark a:hover{background:var(--green)}
+</style>
+<svg id="fb" viewBox="0 0 400 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+  <g id="fbWrap">
+    <ellipse cx="200" cy="668" rx="120" ry="14" fill="#17120D" opacity=".28"/>
+    <path d="M128 664 Q112 664 112 630 L112 330 Q112 270 160 232 Q178 214 178 190 L178 112 L222 112 L222 190 Q222 214 240 232 Q288 270 288 330 L288 630 Q288 664 272 664Z" fill="#FF8A00" stroke="#FFF4DC" stroke-opacity=".6" stroke-width="4"/>
+    <path d="M128 664 Q112 664 112 630 L112 330 Q112 270 160 232 Q178 214 178 190 L178 112 L222 112 L222 190 Q222 214 240 232 Q288 270 288 330 L288 630 Q288 664 272 664Z" fill="url(#gPulp)" opacity=".45"/>
+    <rect x="112" y="400" width="176" height="170" fill="#E94D12"/>
+    <rect x="112" y="400" width="176" height="14" fill="#218B38"/><rect x="112" y="556" width="176" height="14" fill="#218B38"/>
+    <text x="200" y="468" text-anchor="middle" font-family="Lalezar,Cairo,sans-serif" font-size="38" fill="#FFF4DC">Cappy</text>
+    <text x="200" y="516" text-anchor="middle" font-family="Lalezar,Cairo,sans-serif" font-size="52" fill="#FFC629" stroke="#17120D" stroke-width="3" paint-order="stroke">Pulpy</text>
+    <rect x="176" y="118" width="48" height="10" rx="3" fill="#1b6d2c"/>
+    <g id="fbCap">
+      <rect x="170" y="70" width="60" height="52" rx="8" fill="#218B38"/>
+      <rect x="170" y="70" width="60" height="10" rx="5" fill="#2fae4c"/>
+      <g id="fbRidges" stroke="#17120D" stroke-opacity=".35" stroke-width="2"></g>
+    </g>
+    <g id="fbSplash" fill="#FF8A00" stroke="#FFC629" stroke-width="1.5"></g>
+  </g>
+</svg>
+
+<header class="mark">
+  <b>Cappy Pulpy Orange</b>
+  <a data-wa href="https://wa.me/212695310084" target="_blank" rel="noopener noreferrer">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+    واتساب
+  </a>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<style>
+.hero-track{position:relative;z-index:2;height:520vh}
+.reduce .hero-track{height:auto}
+.hero-ui{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:76px 20px 26px;pointer-events:none}
+.hero-top{max-width:900px}
+.hero-top h1{font-size:clamp(2.6rem,7.4vw,6rem);color:var(--ink);text-shadow:0 2px 0 rgba(255,244,220,.35),0 10px 40px rgba(233,77,18,.35)}
+.hero-top p{margin-top:8px;font-size:clamp(1.05rem,2.4vw,1.45rem);font-weight:700;color:rgba(23,18,13,.82)}
+.hero-bottom{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.caption{min-height:1.8em;font-weight:700;font-size:1rem;letter-spacing:.02em;color:var(--ink);background:rgba(255,244,220,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);padding:2px 16px;border-radius:999px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;pointer-events:auto}
+.btn{--bg:var(--ink);--fg:var(--cream);position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 28px;border-radius:999px;font-family:var(--body);font-weight:900;font-size:1.05rem;text-decoration:none;color:var(--fg);background:var(--bg);border:2px solid var(--ink);transition:transform .25s ease,box-shadow .25s ease,background .25s;box-shadow:0 10px 24px rgba(23,18,13,.28)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(23,18,13,.34)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(120%);transition:transform .7s ease}
+.btn:hover::after{transform:translateX(-120%)}
+.btn.ghost{--bg:transparent;--fg:var(--ink);box-shadow:none;background:rgba(255,244,220,.35)}
+.btn.ghost:hover{background:var(--cream)}
+.btn svg{flex:none}
+.rail{position:absolute;inset-block:22% 22%;inset-inline-end:14px;width:4px;border-radius:4px;background:rgba(23,18,13,.18);overflow:hidden}
+.rail i{display:block;width:100%;height:0;background:var(--ink);border-radius:4px}
+@media (max-width:640px){.rail{display:none}.btn{width:100%;max-width:340px}}
+</style>
+<section id="hero" class="hero-track" aria-label="مقدمة">
+  <div class="hero-ui">
+    <div class="hero-top" id="heroTop">
+      <h1>انتعاش البرتقال الحقيقي!</h1>
+      <p>عش تجربة الانتعاش مع Cappy Pulpy Orange</p>
+    </div>
+    <div class="hero-bottom">
+      <div class="caption" id="caption" aria-live="off">مرّر لفتح الزجاجة ↓</div>
+      <div class="cta-row" id="heroCta">
+        <a class="btn" data-wa href="https://wa.me/212695310084" target="_blank" rel="noopener noreferrer">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true"><use href="#waPath"/></svg>
+          اطلب الآن عبر واتساب
+        </a>
+        <a class="btn ghost" href="#story">اكتشف الانتعاش</a>
+      </div>
+    </div>
+    <div class="rail" aria-hidden="true"><i id="bar"></i></div>
+  </div>
+  <p class="sr">زجاجة Cappy Pulpy Orange تُفتح ويتطاير منها عصير البرتقال مع شرائح البرتقال في مشهد سينمائي ثلاثي الأبعاد.</p>
+</section>
+
+<!-- ================= STORY ================= -->
+<style>
+#story{position:relative;z-index:2;padding:12vh clamp(16px,5vw,64px) 14vh}
+.beat{min-height:78vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:32px;max-width:1280px;margin-inline:auto}
+.beat>.panel{grid-column:1}
+.panel{max-width:560px}
+.panel h2{font-size:clamp(2.4rem,6vw,4.6rem)}
+.panel h3{font-size:clamp(1.9rem,4.4vw,3.2rem)}
+.panel p{margin-top:14px;font-size:1.15rem;max-width:46ch;font-weight:600}
+.pulp-band{margin-top:22px;height:14px;border-radius:14px;background:
+  radial-gradient(circle at 6px 7px,rgba(255,244,220,.9) 0 2px,transparent 3px) 0 0/16px 14px,
+  linear-gradient(90deg,var(--sun),var(--orange),var(--juice));box-shadow:inset 0 0 0 2px rgba(23,18,13,.15)}
+.fruit-card{position:relative;display:flex;justify-content:center;align-items:center;min-height:300px}
+.fruit-card svg{width:min(300px,60vw);height:auto;filter:drop-shadow(0 24px 28px rgba(150,40,0,.35))}
+.fruit-card .whole{position:absolute;width:min(170px,34vw);inset-inline-start:2%;bottom:-6%;transform:rotate(-12deg)}
+.beat.b2>.panel{grid-column:1}
+.beat.b2 .fruit-card{grid-column:1;grid-row:2}
+@media (max-width:860px){
+  .beat{grid-template-columns:1fr;min-height:70vh;align-content:end}
+  .panel{background:rgba(255,244,220,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:22px;border-radius:22px;box-shadow:0 14px 40px rgba(23,18,13,.2)}
+  .beat.b2 .fruit-card{grid-row:auto}
+}
+@media (min-width:861px){.beat.b2 .fruit-card{grid-row:auto;grid-column:1}.panel{padding-inline-end:12px}}
+</style>
+<section id="story" aria-labelledby="storyTitle">
+  <div class="beat b1">
+    <div class="panel reveal">
+      <h2 id="storyTitle">الانتعاش يبدأ من هنا</h2>
+      <p>من أول لحظة تفتح فيها الزجاجة، تشعر أن هذا الطعم مختلف. Cappy Pulpy Orange يجمع لك نكهة البرتقال المنعشة في كل رشفة.</p>
+      <div class="pulp-band" aria-hidden="true"></div>
+    </div>
+  </div>
+  <div class="beat b2">
+    <div class="panel reveal">
+      <h3>برتقال بطابع Pulpy</h3>
+      <p>ألوان البرتقال الدافئة وروح Pulpy الواضحة في كل قطرة، لتجربة تبدأ بالنظر وتنتهي بالرضا.</p>
+    </div>
+    <div class="fruit-card reveal" aria-hidden="true">
+      <svg class="half" viewBox="0 0 200 200" data-speed="-1"><use href="#orangeHalf"/></svg>
+      <svg class="whole" viewBox="0 0 200 200"><use href="#orangeWhole"/></svg>
+    </div>
+  </div>
+  <div class="beat b3">
+    <div class="panel reveal">
+      <h3>لحظة تستحق التوقف</h3>
+      <p>مع الأصدقاء، مع العائلة، أو في استراحة قصيرة. Cappy Pulpy Orange يضيف لحظة انتعاش إلى يومك.</p>
+      <div class="pulp-band" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BENEFITS ================= -->
+<style>
+#benefits{position:relative;z-index:3;background:var(--cream);padding:clamp(64px,12vh,128px) clamp(16px,5vw,64px);border-radius:36px 36px 0 0;margin-top:-1px;box-shadow:0 -30px 60px rgba(150,40,0,.25)}
+#benefits .head{max-width:1100px;margin:0 auto 40px}
+#benefits h2{font-size:clamp(2.2rem,5.4vw,4rem)}
+#benefits .head p{margin-top:8px;font-weight:600;color:rgba(23,18,13,.75)}
+.cards{max-width:1100px;margin-inline:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;perspective:900px}
+.card{position:relative;overflow:hidden;background:#fff;border-radius:26px;padding:28px 24px 30px;border:2px solid rgba(23,18,13,.08);box-shadow:0 18px 40px rgba(150,70,0,.14);transition:box-shadow .3s,border-color .3s;will-change:transform}
+.card:hover{box-shadow:0 26px 54px rgba(233,77,18,.28);border-color:var(--orange)}
+.card::before{content:"";position:absolute;inset-inline-end:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,var(--sun),rgba(255,198,41,0) 70%);opacity:.7}
+.ico{position:relative;width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:linear-gradient(135deg,var(--sun),var(--orange));margin-bottom:18px;box-shadow:inset 0 -6px 0 rgba(233,77,18,.35)}
+.card h3{font-size:1.7rem;position:relative}
+.card p{position:relative;margin-top:8px;font-weight:600;color:rgba(23,18,13,.78)}
+@media (max-width:860px){.cards{grid-template-columns:1fr}}
+</style>
+<section id="benefits" aria-labelledby="benTitle">
+  <div class="head reveal"><h2 id="benTitle">لماذا Cappy Pulpy Orange؟</h2><p>ثلاث لحظات تلخّص التجربة.</p></div>
+  <div class="cards">
+    <article class="card">
+      <div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#17120D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.4 6 10.5A6 6 0 0 1 6 13.5C6 9.4 12 3 12 3z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2"/></svg></div>
+      <h3>مذاق البرتقال المنعش</h3>
+      <p>نكهة برتقال تنعش اللحظة من أول رشفة.</p>
+    </article>
+    <article class="card">
+      <div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#17120D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg></div>
+      <h3>تجربة Pulpy المميزة</h3>
+      <p>إحساس Pulpy الذي يجعل كل رشفة مختلفة.</p>
+    </article>
+    <article class="card">
+      <div class="ico"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#17120D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></div>
+      <h3>لحظات انتعاش تستحقها</h3>
+      <p>خذ استراحتك، شارك الزجاجة، واستمتع باللحظة.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= ORDER ================= -->
+<style>
+#order{position:relative;z-index:3;overflow:hidden;text-align:center;padding:clamp(80px,16vh,160px) 20px;background:
+  radial-gradient(70% 80% at 50% 0%,#FFC629 0%,rgba(255,198,41,0) 70%),
+  linear-gradient(160deg,#FF8A00 0%,#FF8A00 45%,#E94D12 110%)}
+#order h2{font-size:clamp(2.6rem,8vw,6.4rem);position:relative}
+#order p{position:relative;max-width:34em;margin:14px auto 30px;font-size:1.25rem;font-weight:700}
+#order .btn{--bg:var(--ink);font-size:1.2rem;min-height:60px;padding-inline:36px}
+#order .btn:hover{background:var(--green);border-color:var(--green)}
+.drift{position:absolute;width:clamp(90px,16vw,220px);height:auto;opacity:.95;filter:drop-shadow(0 18px 22px rgba(120,30,0,.35));pointer-events:none}
+.d1{inset-inline-start:6%;top:12%}.d2{inset-inline-end:7%;top:20%;width:clamp(70px,11vw,150px)}.d3{inset-inline-start:14%;bottom:8%;width:clamp(70px,12vw,170px)}.d4{inset-inline-end:12%;bottom:10%}
+</style>
+<section id="order" aria-labelledby="orderTitle">
+  <svg class="drift d1" viewBox="0 0 200 200" aria-hidden="true" data-speed="-40"><use href="#orangeHalf"/></svg>
+  <svg class="drift d2" viewBox="0 0 200 200" aria-hidden="true" data-speed="30"><use href="#orangeWhole"/></svg>
+  <svg class="drift d3" viewBox="0 0 200 200" aria-hidden="true" data-speed="-25"><use href="#orangeWhole"/></svg>
+  <svg class="drift d4" viewBox="0 0 200 200" aria-hidden="true" data-speed="45"><use href="#orangeHalf"/></svg>
+  <h2 id="orderTitle" class="reveal">جاهز لتجربة الانتعاش؟</h2>
+  <p class="reveal">اطلب Cappy Pulpy Orange الآن وتواصل معنا مباشرة عبر واتساب.</p>
+  <a class="btn reveal" id="bigCta" data-wa href="https://wa.me/212695310084" target="_blank" rel="noopener noreferrer">اطلب الآن عبر واتساب 🍊</a>
+</section>
+</main>
+
+<style>
+footer{position:relative;z-index:3;background:var(--ink);color:var(--cream);padding:28px 20px 96px;text-align:center;font-size:.95rem}
+footer b{font-family:var(--display);font-weight:400;font-size:1.3rem;display:block}
+footer a{color:var(--sun);font-weight:700}
+.wa-float{position:fixed;z-index:50;inset-inline-end:auto;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:#25D366;box-shadow:0 10px 26px rgba(0,0,0,.3);transition:transform .25s}
+.wa-float:hover{transform:scale(1.1) rotate(-6deg)}
+.wa-float::before,.wa-float::after{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid #25D366;animation:pulse 2.4s ease-out infinite}
+.wa-float::after{animation-delay:1.2s}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.7);opacity:0}}
+</style>
+<footer>
+  <b>Cappy Pulpy Orange</b>
+  <p>للطلب والاستفسار عبر واتساب: <a data-wa href="https://wa.me/212695310084" target="_blank" rel="noopener noreferrer"><bdi dir="ltr">+212 695 310 084</bdi></a></p>
+</footer>
+
+<a class="wa-float" data-wa href="https://wa.me/212695310084" target="_blank" rel="noopener noreferrer" aria-label="تواصل معنا عبر واتساب">
+  <svg width="34" height="34" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><use href="#waPath"/></svg>
+</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><path id="waPath" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></defs></svg>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var html = document.documentElement;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mobile = matchMedia('(max-width: 768px)').matches || /Mobi|Android/i.test(navigator.userAgent);
+  if (reduce) html.classList.add('reduce');
+
+  /* ---------- WhatsApp links: prefilled Arabic message, new tab ---------- */
+  var WA = 'https://wa.me/212695310084?text=' + encodeURIComponent('السلام عليكم، أريد طلب Cappy Pulpy Orange. المرجو تزويدي بتفاصيل الطلب.');
+  document.querySelectorAll('[data-wa]').forEach(function (a) { a.href = WA; a.target = '_blank'; a.rel = 'noopener noreferrer'; });
+
+  /* ---------- helpers ---------- */
+  var clamp = function (x, a, b) { return Math.min(b === undefined ? 1 : b, Math.max(a === undefined ? 0 : a, x)); };
+  var sm = function (a, b, x) { var t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+  /* ---------- orange wedges for the SVG symbols ---------- */
+  (function () {
+    var NS = 'http://www.w3.org/2000/svg', d = '';
+    for (var i = 0; i < 10; i++) {
+      var a0 = (i * 36 + 3) * Math.PI / 180, a1 = ((i + 1) * 36 - 3) * Math.PI / 180, ri = 12, ro = 80;
+      var p = function (r, a) { return (100 + r * Math.cos(a)).toFixed(1) + ' ' + (100 + r * Math.sin(a)).toFixed(1); };
+      d += 'M' + p(ri, a0) + 'L' + p(ro, a0) + 'A' + ro + ' ' + ro + ' 0 0 1 ' + p(ro, a1) + 'L' + p(ri, a1) + 'Z';
+    }
+    document.querySelectorAll('.segs').forEach(function (g) {
+      var path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', d); path.setAttribute('fill', 'url(#gPulp)'); path.setAttribute('stroke', '#FFF4DC'); path.setAttribute('stroke-width', '3'); path.setAttribute('stroke-linejoin', 'round');
+      g.appendChild(path);
+    });
+  })();
+
+  /* ---------- timeline state ---------- */
+  var tp = 0, ts = 0, cp = 0, cs = 0;           // targets and smoothed values for hero (p) and story (s)
+  var story = document.getElementById('story');
+  var heroTop = document.getElementById('heroTop'), heroCta = document.getElementById('heroCta'), caption = document.getElementById('caption'), bar = document.getElementById('bar');
+
+  /* camera keyframes: [p, distance, azimuth, camera y, target y] */
+  var KF = [
+    [0.00, 12.5, 0.00, 2.6, 2.2],
+    [0.18,  7.5, 0.12, 3.4, 3.1],
+    [0.30,  4.8, 0.30, 4.0, 3.85],
+    [0.44,  4.5, 0.20, 4.1, 3.95],
+    [0.52,  7.5, 0.20, 4.2, 4.5],
+    [0.64, 11.5, 0.20, 4.0, 4.3],
+    [0.82, 12.5, 3.60, 3.2, 3.3],
+    [1.00, 11.0, 6.2832, 2.8, 2.3]
+  ];
+  function camPose(p) {
+    for (var i = 0; i < KF.length - 1; i++) {
+      var a = KF[i], b = KF[i + 1];
+      if (p <= b[0] || i === KF.length - 2) {
+        var t = sm(a[0], b[0], p);
+        return { dist: lerp(a[1], b[1], t), az: lerp(a[2], b[2], t), cy: lerp(a[3], b[3], t), ty: lerp(a[4], b[4], t) };
+      }
+    }
+  }
+  var PHASES = [[0.03, 'مرّر لفتح الزجاجة ↓'], [0.2, 'الكاميرا تقترب من الزجاجة'], [0.44, 'الغطاء يدور ويُفتح'], [0.52, 'ضغط الانتعاش يتحرر'], [0.82, 'انفجار عصير البرتقال'], [2, 'الزجاجة بطلة المشهد']];
+  var lastPhase = -1;
+
+  function updateHeroUI(p) {
+    var topOp = 1 - sm(0, 0.08, p);
+    var ctaOp = Math.max(1 - sm(0, 0.06, p), sm(0.88, 0.97, p));
+    heroTop.style.opacity = topOp; heroTop.style.visibility = topOp < 0.02 ? 'hidden' : 'visible';
+    heroCta.style.opacity = ctaOp; heroCta.style.visibility = ctaOp < 0.02 ? 'hidden' : 'visible';
+    bar.style.height = (p * 100).toFixed(1) + '%';
+    var idx = 0; while (p > PHASES[idx][0]) idx++;
+    if (p > 0.97) idx = PHASES.length - 1;
+    if (idx !== lastPhase) { lastPhase = idx; caption.textContent = PHASES[idx][1]; }
+  }
+
+  /* shared timing for the opening sequence */
+  var CAPY = 3.86;
+  function capState(p) {
+    var u = sm(0.20, 0.45, p);
+    if (p <= 0.45) return { y: CAPY + u * 0.55, rot: u * Math.PI * 6, fly: false, x: 0, z: 0, rx: 0, rz: 0, vis: true };
+    var ct = (p - 0.45) * 7;
+    return { y: CAPY + 0.55 + 6.5 * ct - 4.5 * ct * ct, x: 2.6 * ct, z: 1.4 * ct, rot: Math.PI * 6 + ct * 9, rx: ct * 5, rz: ct * 3, fly: true, vis: ct < 1.35 };
+  }
+
+  /* ---------- WebGL scene ---------- */
+  var glCanvas = document.getElementById('gl');
+  var hasGL = (function () {
+    try {
+      if (typeof THREE === 'undefined') return false;
+      var c = document.createElement('canvas');
+      return !!(window.WebGLRenderingContext && (c.getContext('webgl') || c.getContext('experimental-webgl')));
+    } catch (e) { return false; }
+  })();
+
+  var drawFrame = null;
+
+  function initGL() {
+    var renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: !mobile, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    var aniso = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+
+    var scene = new THREE.Scene();
+    var camera = new THREE.PerspectiveCamera(35, 1, 0.1, 80);
+    var world = new THREE.Group(); scene.add(world);
+    var V = function (x, y) { return new THREE.Vector2(x, y); };
+
+    /* environment: soft boxes for glass reflections */
+    (function () {
+      var c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+      var g = c.getContext('2d');
+      var gr = g.createLinearGradient(0, 0, 0, 512);
+      gr.addColorStop(0, '#FFF4DC'); gr.addColorStop(.5, '#FFB02E'); gr.addColorStop(1, '#8a2a05');
+      g.fillStyle = gr; g.fillRect(0, 0, 1024, 512);
+      g.fillStyle = 'rgba(255,255,255,.95)';
+      [[120, 90, 110, 300], [520, 70, 60, 330], [830, 110, 140, 260]].forEach(function (r) { g.fillRect(r[0], r[1], r[2], r[3]); });
+      g.fillStyle = 'rgba(255,198,41,.9)'; g.fillRect(330, 40, 40, 380);
+      var tex = new THREE.CanvasTexture(c); tex.mapping = THREE.EquirectangularReflectionMapping; tex.encoding = THREE.sRGBEncoding;
+      var pm = new THREE.PMREMGenerator(renderer);
+      scene.environment = pm.fromEquirectangular(tex).texture;
+      tex.dispose(); pm.dispose();
+    })();
+
+    /* lights */
+    scene.add(new THREE.HemisphereLight(0xFFF4DC, 0xE94D12, 0.6));
+    var key = new THREE.DirectionalLight(0xFFF1D0, 2.0); key.position.set(-4, 8, 6); scene.add(key);
+    var rim1 = new THREE.DirectionalLight(0xFFC629, 1.8); rim1.position.set(5, 4, -5); scene.add(rim1);
+    var rim2 = new THREE.DirectionalLight(0xFF8A00, 1.2); rim2.position.set(-6, 3, -4); scene.add(rim2);
+    var flash = new THREE.PointLight(0xFFD27A, 0, 14, 2); flash.position.set(0, 4.3, 0.6); world.add(flash);
+
+    /* sprite texture */
+    function sprite() {
+      var c = document.createElement('canvas'); c.width = c.height = 64; var g = c.getContext('2d');
+      var r = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+      r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(.35, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)');
+      g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+      return new THREE.CanvasTexture(c);
+    }
+    var spr = sprite();
+
+    /* ---- bottle ---- */
+    var bottle = new THREE.Group(); world.add(bottle);
+    var base = [[0, 0], [.68, 0], [.84, .05], [.93, .22]].map(function (a) { return V(a[0], a[1]); });
+    var shoulder = new THREE.SplineCurve([[.95, .6], [.95, 2.1], [.92, 2.5], [.8, 2.88], [.6, 3.18], [.46, 3.4], [.4, 3.62], [.4, 3.95]].map(function (a) { return V(a[0], a[1]); })).getPoints(90);
+    var lip = [[.43, 3.98], [.44, 4.05], [.4, 4.08]].map(function (a) { return V(a[0], a[1]); });
+    var outer = base.concat(shoulder, lip);
+
+    var glass = new THREE.Mesh(new THREE.LatheGeometry(outer, 72), new THREE.MeshPhysicalMaterial({
+      color: 0xffffff, roughness: 0.04, metalness: 0, transparent: true, opacity: 0.3, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 1.8, depthWrite: false }));
+    glass.renderOrder = 4; bottle.add(glass);
+
+    var liqPts = [V(0, .07)].concat(outer.filter(function (p) { return p.y > .06 && p.y < 3.42; }).map(function (p) { return V(p.x * .93, p.y); }), [V(0, 3.42)]);
+    var liquid = new THREE.Mesh(new THREE.LatheGeometry(liqPts, 64), new THREE.MeshPhysicalMaterial({
+      color: 0xFF8A00, roughness: 0.16, clearcoat: 0.6, emissive: 0xE94D12, emissiveIntensity: 0.22, envMapIntensity: 0.7, transparent: true, opacity: 0.93, depthWrite: false }));
+    liquid.renderOrder = 1; bottle.add(liquid);
+
+    /* pulp specks floating inside the juice */
+    var NP = mobile ? 90 : 170, pp = new Float32Array(NP * 3), r0 = rng(11);
+    for (var i = 0; i < NP; i++) {
+      var y = .3 + r0() * 2.9, rad = Math.sqrt(r0()) * (y > 2.4 ? 0.7 - (y - 2.4) * 0.5 : 0.8), a = r0() * 6.283;
+      pp[i * 3] = Math.cos(a) * Math.max(0.05, rad); pp[i * 3 + 1] = y; pp[i * 3 + 2] = Math.sin(a) * Math.max(0.05, rad);
+    }
+    var pgeo = new THREE.BufferGeometry(); pgeo.setAttribute('position', new THREE.BufferAttribute(pp, 3));
+    var pulp = new THREE.Points(pgeo, new THREE.PointsMaterial({ color: 0xFFE08A, size: 0.07, map: spr, transparent: true, opacity: 0.75, depthWrite: false, sizeAttenuation: true }));
+    pulp.renderOrder = 2; bottle.add(pulp);
+
+    /* label sleeve (own artwork) */
+    var lc = document.createElement('canvas'); lc.width = 2048; lc.height = 512;
+    var ltex = new THREE.CanvasTexture(lc); ltex.encoding = THREE.sRGBEncoding; ltex.anisotropy = aniso;
+    function drawLabel() {
+      var g = lc.getContext('2d'), W = 2048, H = 512, cx = 1024;
+      var gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#FF9A1A'); gr.addColorStop(1, '#E94D12');
+      g.fillStyle = gr; g.fillRect(0, 0, W, H);
+      var r = rng(5);
+      for (var i = 0; i < 380; i++) { g.fillStyle = 'rgba(255,214,120,' + (0.06 + r() * 0.14) + ')'; g.beginPath(); g.ellipse(r() * W, r() * H, 4 + r() * 12, 2 + r() * 6, r() * 3, 0, 6.283); g.fill(); }
+      g.fillStyle = '#218B38'; g.fillRect(0, 0, W, 34); g.fillRect(0, H - 34, W, 34);
+      g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+      var F = "'Lalezar','Cairo',sans-serif";
+      [cx, cx - 1024, cx + 1024].forEach(function (x) {
+        g.font = '120px ' + F; g.fillStyle = '#FFF4DC'; g.fillText('Cappy', x, 190);
+        g.font = '230px ' + F; g.lineWidth = 16; g.lineJoin = 'round'; g.strokeStyle = '#17120D'; g.strokeText('Pulpy', x, 380); g.fillStyle = '#FFC629'; g.fillText('Pulpy', x, 380);
+        g.font = '80px ' + F; g.fillStyle = '#FFF4DC'; g.fillText('O R A N G E', x, 468);
+      });
+      [cx - 390, cx + 390, cx - 1024 + 390, cx + 1024 - 390, cx - 1024 - 390 + 2048].forEach(function (x) {
+        g.save(); g.translate(x, 260); g.fillStyle = '#FFB02E'; g.beginPath(); g.arc(0, 0, 118, 0, 6.283); g.fill();
+        g.fillStyle = '#FFF4DC'; g.beginPath(); g.arc(0, 0, 104, 0, 6.283); g.fill();
+        g.fillStyle = '#FF9A1A';
+        for (var k = 0; k < 8; k++) { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 94, k * .785 + .06, (k + 1) * .785 - .06); g.closePath(); g.fill(); }
+        g.restore();
+      });
+      ltex.needsUpdate = true;
+    }
+    drawLabel();
+    if (document.fonts && document.fonts.load) { Promise.all([document.fonts.load("120px Lalezar"), document.fonts.load("700 20px Cairo")]).then(drawLabel).catch(function () {}); }
+    var label = new THREE.Mesh(new THREE.CylinderGeometry(.962, .962, 1.5, 96, 1, true), new THREE.MeshStandardMaterial({ map: ltex, roughness: 0.42, metalness: 0, envMapIntensity: 0.5 }));
+    label.position.y = 1.35; label.rotation.y = Math.PI; bottle.add(label);
+
+    /* cap */
+    var capMat = new THREE.MeshPhysicalMaterial({ color: 0x218B38, roughness: 0.35, metalness: 0.05, clearcoat: 0.6, clearcoatRoughness: 0.2, envMapIntensity: 0.9 });
+    var cap = new THREE.Group();
+    cap.add(new THREE.Mesh(new THREE.CylinderGeometry(.47, .47, .6, 48), capMat));
+    var top = new THREE.Mesh(new THREE.CylinderGeometry(.4, .44, .04, 48), capMat); top.position.y = .31; cap.add(top);
+    var ridges = new THREE.InstancedMesh(new THREE.BoxGeometry(.04, .5, .07), capMat, 44), dm = new THREE.Object3D();
+    for (var k = 0; k < 44; k++) { var an = k / 44 * Math.PI * 2; dm.position.set(Math.sin(an) * .475, 0, Math.cos(an) * .475); dm.rotation.set(0, an, 0); dm.updateMatrix(); ridges.setMatrixAt(k, dm.matrix); }
+    cap.add(ridges);
+    cap.position.y = CAPY; bottle.add(cap);
+    var band = new THREE.Mesh(new THREE.CylinderGeometry(.455, .455, .12, 48, 1, true), new THREE.MeshStandardMaterial({ color: 0x1b6d2c, roughness: .5, side: THREE.DoubleSide }));
+    band.position.y = 3.56; bottle.add(band);
+
+    /* floor shadow */
+    var sc = document.createElement('canvas'); sc.width = sc.height = 128; var sg = sc.getContext('2d');
+    var srd = sg.createRadialGradient(64, 64, 4, 64, 64, 64); srd.addColorStop(0, 'rgba(60,15,0,.55)'); srd.addColorStop(1, 'rgba(60,15,0,0)');
+    sg.fillStyle = srd; sg.fillRect(0, 0, 128, 128);
+    var shadow = new THREE.Mesh(new THREE.PlaneGeometry(6, 6), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+    shadow.rotation.x = -Math.PI / 2; shadow.position.y = 0.003; world.add(shadow);
+
+    /* ---- splash droplets (deterministic, scrubbable) ---- */
+    var ND = mobile ? 120 : 240, GD = 7, FLOOR = 0.02, OY = 4.05;
+    var dgeo = new THREE.SphereGeometry(1, 12, 10);
+    var dmat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.08, clearcoat: 1, emissive: 0xE94D12, emissiveIntensity: 0.25, envMapIntensity: 1.3 });
+    var drops = new THREE.InstancedMesh(dgeo, dmat, ND); drops.frustumCulled = false; world.add(drops);
+    var rd = rng(77), dd = [], pal = [new THREE.Color(0xFF8A00), new THREE.Color(0xFFC629), new THREE.Color(0xE94D12), new THREE.Color(0xFFA21A)];
+    for (var i = 0; i < ND; i++) {
+      var ang = rd() * 6.283, crown = rd() < 0.3, hs = crown ? 1.6 + rd() * 2.6 : 0.3 + rd() * 1.8, vy = crown ? 2.4 + rd() * 2 : 3.2 + rd() * 4.2;
+      var rr = 0.035 + Math.pow(rd(), 2.2) * 0.14;
+      var d = { vx: Math.cos(ang) * hs, vz: Math.sin(ang) * hs, vy: vy, t0: rd() * 0.6, r: rr };
+      d.tl = (vy + Math.sqrt(vy * vy + 2 * GD * (OY - FLOOR - rr))) / GD;
+      dd.push(d); drops.setColorAt(i, pal[Math.floor(rd() * 4)]);
+    }
+    drops.instanceColor.needsUpdate = true;
+
+    /* ---- orange slices ---- */
+    function sliceTexture() {
+      var c = document.createElement('canvas'); c.width = c.height = 256; var g = c.getContext('2d');
+      g.fillStyle = '#FF8A00'; g.beginPath(); g.arc(128, 128, 126, 0, 6.283); g.fill();
+      g.fillStyle = '#FFF4DC'; g.beginPath(); g.arc(128, 128, 112, 0, 6.283); g.fill();
+      var rg = g.createRadialGradient(128, 128, 10, 128, 128, 104); rg.addColorStop(0, '#FFD25A'); rg.addColorStop(1, '#FF8A00');
+      var r = rng(9);
+      for (var k = 0; k < 10; k++) {
+        g.fillStyle = rg; g.beginPath(); g.moveTo(128, 128); g.arc(128, 128, 102, k * .628 + .07, (k + 1) * .628 - .07); g.closePath(); g.fill();
+        for (var j = 0; j < 26; j++) { var a = k * .628 + .1 + r() * .42, rad = 20 + r() * 78; g.fillStyle = 'rgba(255,236,160,.55)'; g.beginPath(); g.ellipse(128 + Math.cos(a) * rad, 128 + Math.sin(a) * rad, 2.5, 6, a, 0, 6.283); g.fill(); }
+      }
+      var t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; t.anisotropy = aniso; return t;
+    }
+    var stex = sliceTexture();
+    var sliceMats = [new THREE.MeshStandardMaterial({ color: 0xE94D12, roughness: .6 }), new THREE.MeshStandardMaterial({ map: stex, roughness: .35, envMapIntensity: .6 }), new THREE.MeshStandardMaterial({ map: stex, roughness: .35 })];
+    var sliceGeo = new THREE.CylinderGeometry(.5, .5, .09, 40, 1);
+    var NS = mobile ? 5 : 8, slices = [], rs = rng(31);
+    for (var i = 0; i < NS; i++) {
+      var m = new THREE.Mesh(sliceGeo, sliceMats), sa = rs() * 6.283, sh = 0.6 + rs() * 0.8, svy = 4.4 + rs() * 2;
+      var s = { mesh: m, vx: Math.cos(sa) * sh, vz: Math.sin(sa) * sh, vy: svy, t0: rs() * 0.4, sc: 0.45 + rs() * 0.3, spin: [rs() * 3 - 1.5, rs() * 4 - 2, rs() * 3 - 1.5], rot0: [rs() * 6, rs() * 6, rs() * 6] };
+      s.g = 4.5; s.tl = (svy + Math.sqrt(svy * svy + 2 * s.g * (OY - 0.05))) / s.g;
+      m.scale.setScalar(s.sc); m.visible = false; world.add(m); slices.push(s);
+    }
+    /* slices that drift around the bottle from the first frame */
+    var amb = [];
+    [[-3.6, 3.4, -1.5, .6], [3.9, 5.2, -2.2, .5], [-2.9, 1.2, 1.4, .38], [3.2, 2.2, 1.1, .42], [0.8, 6.3, -3, .45]].forEach(function (a, i) {
+      var m = new THREE.Mesh(sliceGeo, sliceMats); m.scale.setScalar(a[3]); m.position.set(a[0], a[1], a[2]);
+      scene.add(m); amb.push({ m: m, x: a[0], y: a[1], z: a[2], ph: i * 1.7 });
+    });
+
+    /* ---- pressure sparkles ---- */
+    var NK = mobile ? 70 : 130, kpos = new Float32Array(NK * 3), kcol = new Float32Array(NK * 3), kd = [], rk = rng(3);
+    for (var i = 0; i < NK; i++) { var a = rk() * 6.283, el = rk() * 1.1; kd.push({ dx: Math.cos(a) * Math.cos(el), dy: Math.sin(el) * 0.9 + 0.35, dz: Math.sin(a) * Math.cos(el), sp: 0.8 + rk() * 1.8, t0: rk() * 0.55, tw: rk() * 20 }); }
+    var kgeo = new THREE.BufferGeometry(); kgeo.setAttribute('position', new THREE.BufferAttribute(kpos, 3)); kgeo.setAttribute('color', new THREE.BufferAttribute(kcol, 3));
+    var sparks = new THREE.Points(kgeo, new THREE.PointsMaterial({ size: 0.16, map: spr, vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+    sparks.frustumCulled = false; world.add(sparks);
+    var ring = new THREE.Mesh(new THREE.RingGeometry(.5, .58, 64), new THREE.MeshBasicMaterial({ color: 0xFFE9B0, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
+    ring.rotation.x = -Math.PI / 2; ring.position.y = 4.06; ring.visible = false; world.add(ring);
+
+    /* ---- bokeh ---- */
+    function bokeh(n, size, op, seed) {
+      var r = rng(seed), pos = new Float32Array(n * 3);
+      for (var i = 0; i < n; i++) { pos[i * 3] = (r() - .5) * 18; pos[i * 3 + 1] = r() * 10; pos[i * 3 + 2] = -7 + r() * 9; }
+      var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      var p = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xFFF1B8, size: size, map: spr, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false }));
+      p.frustumCulled = false; scene.add(p); return p;
+    }
+    var bk1 = bokeh(mobile ? 22 : 46, 0.55, 0.55, 21), bk2 = bokeh(mobile ? 30 : 70, 0.18, 0.8, 22);
+
+    /* ---- sizing ---- */
+    var aspect = 1;
+    function resize() {
+      var w = window.innerWidth, h = window.innerHeight;
+      renderer.setSize(w, h, false); aspect = w / h; camera.aspect = aspect; camera.updateProjectionMatrix();
+    }
+    resize();
+    var lastW = innerWidth, lastH = innerHeight;
+    window.addEventListener('resize', function () {
+      if (innerWidth !== lastW || Math.abs(innerHeight - lastH) > 120) { lastW = innerWidth; lastH = innerHeight; resize(); }
+    });
+    glCanvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); html.classList.add('nogl'); drawFrame = null; startFallback(); });
+
+    var tmpQ = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), tmpV = new THREE.Vector3(), tmpS = new THREE.Vector3(), tmpP = new THREE.Vector3(), mtx = new THREE.Matrix4(), eul = new THREE.Euler();
+
+    drawFrame = function (p, s, time) {
+      var narrow = aspect < 0.9, fit = narrow ? 1 + (1 - aspect) * 1.1 : 1;
+
+      /* camera */
+      var cp0 = camPose(p);
+      camera.position.set(Math.sin(cp0.az) * cp0.dist * fit, cp0.cy, Math.cos(cp0.az) * cp0.dist * fit);
+      camera.lookAt(0, cp0.ty + (p < 0.3 ? (narrow ? 0.2 : 0.5) * (1 - sm(0, 0.3, p)) : 0), 0);
+
+      /* story: bottle slides aside and turns */
+      var e = sm(0, 0.35, s);
+      var fin = camPose(1), visW = 2 * fin.dist * fit * Math.tan(17.5 * Math.PI / 180) * aspect;
+      if (!narrow) { world.position.set(-e * visW * 0.23, 0, 0); world.scale.setScalar(1); }
+      else { world.position.set(0, e * 1.5, 0); world.scale.setScalar(1 - 0.22 * e); }
+      bottle.rotation.y = s * Math.PI * 2 + (p < 0.15 ? Math.sin(time * 0.6) * 0.1 * (1 - p / 0.15) : 0);
+      bottle.position.y = Math.sin(time * 1.3) * 0.03;
+      var shake = Math.sin(clamp((p - 0.40) / 0.07)) * (p < 0.47 ? 1 : 0);
+      bottle.position.x = Math.sin(time * 70) * 0.012 * shake;
+      liquid.scale.y = 1 - 0.07 * sm(0.47, 0.7, p);
+      pulp.rotation.y = time * 0.15;
+
+      /* cap */
+      var c = capState(p);
+      cap.visible = c.vis; cap.position.set(c.x, c.y, c.z); cap.rotation.set(c.rx, c.rot, c.rz);
+
+      /* splash droplets */
+      var T = Math.max(0, p - 0.46) * 7.5;
+      for (var i = 0; i < ND; i++) {
+        var d = dd[i], t = T - d.t0, sc2 = 0;
+        if (t > 0) {
+          var tt = Math.min(t, d.tl);
+          tmpP.set(d.vx * tt, OY + d.vy * tt - 0.5 * GD * tt * tt, d.vz * tt);
+          sc2 = d.r * (1 - clamp((t - d.tl) / 0.12));
+          tmpV.set(d.vx, d.vy - GD * tt, d.vz); var sp = tmpV.length(); tmpV.divideScalar(sp || 1);
+          tmpQ.setFromUnitVectors(UP, tmpV);
+          var st = t >= d.tl ? 1 : 1 + Math.min(sp * 0.1, 1.1);
+          tmpS.set(sc2, sc2 * st, sc2);
+        } else { tmpP.set(0, -10, 0); tmpS.set(0, 0, 0); tmpQ.identity(); }
+        mtx.compose(tmpP, tmpQ, tmpS); drops.setMatrixAt(i, mtx);
+      }
+      drops.instanceMatrix.needsUpdate = true;
+
+      /* slices */
+      for (var i = 0; i < NS; i++) {
+        var q = slices[i], t = T - q.t0;
+        if (t <= 0 || p < 0.46) { q.mesh.visible = false; continue; }
+        q.mesh.visible = true;
+        var tt = Math.min(t, q.tl), flat = 1 - sm(q.tl - 0.6, q.tl, tt);
+        q.mesh.position.set(q.vx * tt, Math.max(0.05 * q.sc * 2, OY + q.vy * tt - 0.5 * q.g * tt * tt), q.vz * tt);
+        q.mesh.rotation.set((q.rot0[0] + q.spin[0] * tt) * flat, q.rot0[1] + q.spin[1] * tt, (q.rot0[2] + q.spin[2] * tt) * flat);
+      }
+      for (var i = 0; i < amb.length; i++) {
+        var a = amb[i]; a.m.position.set(a.x, a.y + Math.sin(time * 0.7 + a.ph) * 0.18 + p * 0.8 - s * 1.5, a.z);
+        a.m.rotation.set(time * 0.3 + a.ph, time * 0.4, a.ph * 0.5);
+        a.m.visible = s < 0.9;
+      }
+
+      /* sparkles */
+      var u = (p - 0.36) / 0.2;
+      for (var i = 0; i < NK; i++) {
+        var k = kd[i], age = u - k.t0 * 0.9, life = 0.45, b = 0;
+        if (u > 0 && u < 1.6 && age > 0 && age < life) {
+          var f = age / life; b = (1 - f) * (0.55 + 0.45 * Math.sin(time * 18 + k.tw));
+          var dist = f * k.sp * 1.1;
+          kpos[i * 3] = k.dx * (0.42 + dist); kpos[i * 3 + 1] = 4.05 + k.dy * dist; kpos[i * 3 + 2] = k.dz * (0.42 + dist);
+        } else { kpos[i * 3 + 1] = -10; }
+        kcol[i * 3] = b; kcol[i * 3 + 1] = b * 0.86; kcol[i * 3 + 2] = b * 0.5;
+      }
+      kgeo.attributes.position.needsUpdate = true; kgeo.attributes.color.needsUpdate = true;
+
+      var rk2 = (p - 0.45) / 0.1;
+      ring.visible = rk2 > 0 && rk2 < 1;
+      if (ring.visible) { ring.scale.setScalar(1 + rk2 * 9); ring.material.opacity = (1 - rk2) * 0.8; }
+      flash.intensity = 14 * Math.exp(-Math.pow((p - 0.46) / 0.025, 2)) + 1.2 * sm(0.46, 0.55, p) * (1 - sm(0.7, 0.9, p));
+
+      /* ambience */
+      bk1.position.y = ((time * 0.12 + p * 2) % 4) - 2; bk2.position.y = ((time * 0.22 + p * 3) % 4) - 2;
+      bk1.position.x = Math.sin(time * 0.1) * 0.4;
+
+      renderer.render(scene, camera);
+    };
+  }
+
+  /* ---------- SVG fallback (no WebGL) ---------- */
+  var fallbackOn = false;
+  function startFallback() {
+    if (fallbackOn) return; fallbackOn = true; html.classList.add('nogl');
+    var NS = 'http://www.w3.org/2000/svg', ridges = document.getElementById('fbRidges'), splash = document.getElementById('fbSplash'), capG = document.getElementById('fbCap'), wrap = document.getElementById('fbWrap');
+    var lines = [], n = 14;
+    for (var i = 0; i < n; i++) { var l = document.createElementNS(NS, 'line'); l.setAttribute('y1', 76); l.setAttribute('y2', 116); ridges.appendChild(l); lines.push(l); }
+    var r = rng(5), cs2 = [];
+    for (var i = 0; i < 46; i++) {
+      var c = document.createElementNS(NS, 'circle'); splash.appendChild(c);
+      var a = r() * 6.283, h = 0.3 + r() * 2;
+      cs2.push({ el: c, vx: Math.cos(a) * h * 0.9, vy: 3 + r() * 4.5, t0: r() * 0.6, r: 2 + r() * 6 });
+    }
+    drawFrame = function (p, s, time) {
+      var cp0 = camPose(p), sc = Math.min(1.7, 0.6 * Math.pow(12.5 / cp0.dist, 0.7) + 0.35);
+      var e = sm(0, 0.35, s);
+      wrap.setAttribute('transform', 'translate(' + (-e * (innerWidth > 900 ? 70 : 0)) + ' 0) translate(200 150) scale(' + sc.toFixed(3) + ') translate(-200 -150)');
+      var c = capState(p), up = (c.y - CAPY) * 46, rot = c.rot;
+      var cx = c.fly ? c.x * 46 : 0, cyy = c.fly ? -(c.y - CAPY) * 46 : -up;
+      capG.setAttribute('transform', 'translate(' + cx + ' ' + cyy + ')');
+      capG.style.display = c.vis ? '' : 'none';
+      for (var i = 0; i < n; i++) {
+        var ang = rot + i * 6.283 / n, x = 200 + 28 * Math.sin(ang), vis = Math.cos(ang) > 0;
+        lines[i].setAttribute('x1', x); lines[i].setAttribute('x2', x); lines[i].style.display = vis ? '' : 'none';
+      }
+      var T = Math.max(0, p - 0.46) * 7.5;
+      cs2.forEach(function (d) {
+        var t = T - d.t0;
+        if (t <= 0) { d.el.setAttribute('r', 0); return; }
+        var x = 200 + d.vx * t * 46, y = 74 - (d.vy * t - 0.5 * 7 * t * t) * 46;
+        if (y > 664) { d.el.setAttribute('r', 0); return; }
+        d.el.setAttribute('cx', x); d.el.setAttribute('cy', y); d.el.setAttribute('r', d.r);
+      });
+    };
+  }
+
+  if (hasGL) { try { initGL(); } catch (err) { drawFrame = null; startFallback(); } } else { startFallback(); }
+
+  /* ---------- scrolling ---------- */
+  gsap.registerPlugin(ScrollTrigger);
+  var lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      var tgt = document.querySelector(a.getAttribute('href')); if (!tgt) return;
+      ev.preventDefault();
+      if (lenis) lenis.scrollTo(tgt, { offset: -10 }); else tgt.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+
+  if (reduce) { tp = cp = 1; ts = cs = 0.5; }
+  else {
+    ScrollTrigger.create({ trigger: '#hero', start: 'top top', end: 'bottom bottom', onUpdate: function (self) { tp = self.progress; } });
+    ScrollTrigger.create({ trigger: '#story', start: 'top bottom', end: 'bottom top', onUpdate: function (self) { ts = self.progress; } });
+  }
+
+  /* section reveals: start partly visible so nothing waits on the scroll */
+  if (!reduce) {
+    gsap.utils.toArray('.reveal').forEach(function (el) {
+      gsap.from(el, { y: 44, opacity: 0.45, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+    });
+    gsap.utils.toArray('.card').forEach(function (el, i) {
+      gsap.from(el, { y: 60, rotationX: -14, scale: 0.96, opacity: 0.5, duration: 0.9, delay: i * 0.12, ease: 'power3.out', scrollTrigger: { trigger: '.cards', start: 'top 85%', once: true } });
+    });
+    gsap.utils.toArray('.drift').forEach(function (el) {
+      gsap.to(el, { y: parseFloat(el.dataset.speed), rotation: parseFloat(el.dataset.speed) * 0.5, ease: 'none', scrollTrigger: { trigger: '#order', start: 'top bottom', end: 'bottom top', scrub: true } });
+    });
+    gsap.to('.fruit-card .half', { rotation: 40, ease: 'none', scrollTrigger: { trigger: '.fruit-card', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+    /* micro-interactions: card tilt and magnetic CTA on fine pointers */
+    if (matchMedia('(pointer: fine)').matches) {
+      document.querySelectorAll('.card').forEach(function (c) {
+        c.addEventListener('pointermove', function (e) { var b = c.getBoundingClientRect(); gsap.to(c, { rotationY: ((e.clientX - b.left) / b.width - 0.5) * 10, rotationX: -((e.clientY - b.top) / b.height - 0.5) * 8, duration: 0.4, overwrite: 'auto' }); });
+        c.addEventListener('pointerleave', function () { gsap.to(c, { rotationX: 0, rotationY: 0, duration: 0.6 }); });
+      });
+      var big = document.getElementById('bigCta');
+      big.addEventListener('pointermove', function (e) { var b = big.getBoundingClientRect(); gsap.to(big, { x: (e.clientX - b.left - b.width / 2) * 0.12, y: (e.clientY - b.top - b.height / 2) * 0.2, duration: 0.3 }); });
+      big.addEventListener('pointerleave', function () { gsap.to(big, { x: 0, y: 0, duration: 0.5, ease: 'elastic.out(1,.5)' }); });
+    }
+  }
+
+  /* ---------- main loop ---------- */
+  var clock = 0;
+  gsap.ticker.add(function (time, dt) {
+    var k = reduce ? 1 : 1 - Math.exp(-dt / 1000 * 7);
+    cp += (tp - cp) * k; cs += (ts - cs) * k;
+    if (Math.abs(tp - cp) < 0.0004) cp = tp; if (Math.abs(ts - cs) < 0.0004) cs = ts;
+    updateHeroUI(cp);
+    var limit = story.offsetTop + story.offsetHeight;
+    var live = window.scrollY < limit + 40;
+    glCanvas.style.visibility = live ? 'visible' : 'hidden';
+    if (!live || !drawFrame) return;
+    clock = time; drawFrame(cp, cs, clock);
+  });
+  updateHeroUI(0);
+})();
+</script>
+</body>
+</html>
